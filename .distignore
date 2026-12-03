@@ -1,0 +1,27 @@
+# Files and folders excluded from the plugin shipped to WordPress.org (SVN trunk/tags).
+# Only the runnable plugin is deployed: quote-blocks.php, uninstall.php, readme.txt, build/.
+
+/.git
+/.github
+/.vscode
+/.wordpress-org
+/node_modules
+
+# Sources & build tooling (build/ is the compiled output that ships)
+/src
+/.editorconfig
+/.eslintignore
+/.eslintrc.json
+/.gitignore
+/.distignore
+/phpcs.xml
+/package.json
+/package-lock.json
+/README.md
+
+# WordPress.org plugin-page images (icon/banner/screenshots) live in SVN /assets/,
+# deployed separately — they must not bloat every install.
+/assets
+
+# Cruft
+.DS_Store
