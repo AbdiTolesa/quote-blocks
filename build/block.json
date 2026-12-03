@@ -2,7 +2,7 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "create-block/wp-quote-blocks",
-  "version": "1.1",
+  "version": "1.2",
   "title": "Quote Blocks",
   "category": "widgets",
   "icon": "format-quote",

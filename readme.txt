@@ -3,7 +3,7 @@ Contributors:      abditsori
 Tags:              quote, quote block, quotation, verse, highlight
 Requires at least: 6.5
 Tested up to:      6.9
-Stable tag:        1.1
+Stable tag:        1.2
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,10 @@ Terms of Service: https://developers.google.com/fonts/terms
 10. Different styles in one page
 
 == Changelog ==
+
+= 1.2 =
+* Improvement: The plugin now appears as "Quote Blocks" in the plugin directory and admin screens.
+* Fix: Corrected the text domain to "quote-blocks" so translations load as expected.
 
 = 1.0 =
 * New: Fonts come from the WordPress Font Library through the core typography controls. Google Fonts are served from your own site and no Google API key is needed.
