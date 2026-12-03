@@ -12,6 +12,9 @@ jobs:
   deploy:
     name: Build and deploy
     runs-on: ubuntu-latest
+    # Needed so softprops/action-gh-release can attach the ZIP to the release.
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
