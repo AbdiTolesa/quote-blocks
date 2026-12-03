@@ -63,6 +63,30 @@ The build uses [`@wordpress/scripts`](https://www.npmjs.com/package/@wordpress/s
 
 To try it, put the folder in `wp-content/plugins/`, activate **Quote Blocks**, and add the **Quote Blocks** block in the editor.
 
+## Releasing to WordPress.org
+
+Releases are deployed to the [WordPress.org plugin directory](https://wordpress.org/plugins/) automatically by a GitHub Action (`.github/workflows/deploy.yml`) that runs [`10up/action-wordpress-plugin-deploy`](https://github.com/10up/action-wordpress-plugin-deploy). Publishing a GitHub Release builds the plugin, commits it to SVN `trunk`, copies it to `tags/<version>`, and attaches the installable zip to the release.
+
+**One-time setup.** Add two repository secrets (Settings → Secrets and variables → Actions) holding your WordPress.org account credentials:
+
+| Secret | Value |
+| --- | --- |
+| `SVN_USERNAME` | WordPress.org username |
+| `SVN_PASSWORD` | WordPress.org password |
+
+The SVN slug is set as `SLUG: quote-blocks` in the workflow — change it there if your directory slug differs.
+
+**Cutting a release.**
+
+1. Bump the version everywhere it appears: the `Version:` header in `quote-blocks.php`, `Stable tag:` in `readme.txt`, `version` in `src/block.json`, and `package.json`. Run `npm run build` so `build/` matches.
+2. Commit and push to `master`.
+3. Create a GitHub **Release** whose tag is the plain version number — `1.1`, not `v1.1` — so it matches `Stable tag` in `readme.txt`.
+4. The workflow runs on publish. Watch it under the repository's **Actions** tab; when it finishes, `trunk` and `tags/<version>` are live on WordPress.org.
+
+Only the runnable plugin is shipped to SVN — `quote-blocks.php`, `uninstall.php`, `readme.txt` and `build/`. Everything else (`src/`, `node_modules/`, config, this `README.md`) is excluded by `.distignore`.
+
+> **Plugin-page images** (icon, banner, screenshots) are not handled by this workflow. They live in SVN's separate `/assets/` directory and are deployed with [`10up/action-wordpress-plugin-asset-update`](https://github.com/10up/action-wordpress-plugin-asset-update), which isn't set up yet.
+
 ## License
 
 GPL-2.0-or-later
