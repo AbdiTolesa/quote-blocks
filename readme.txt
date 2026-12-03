@@ -1,4 +1,4 @@
-=== Wp Quote Blocks ===
+=== Quote Blocks ===
 Contributors:      abditsori
 Tags:              quote, quote block, quotation, verse, highlight
 Requires at least: 6.5
