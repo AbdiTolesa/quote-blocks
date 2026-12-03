@@ -26,7 +26,7 @@
 		"start": "wp-scripts start --experimental-modules"
 	},
 	"devDependencies": {
-		"@wordpress/scripts": "^37.2.0"
+		"@wordpress/scripts": "^37.3.0"
 	},
 	"dependencies": {
 		"@wordpress/interactivity": "^8.2.0"
