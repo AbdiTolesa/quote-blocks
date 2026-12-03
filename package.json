@@ -1,6 +1,6 @@
 {
 	"name": "wp-quote-blocks",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"description": "A Gutenberg block for designing quotes, with five layout variations, Font Library fonts, and an Interactivity API copy button.",
 	"author": "Abdi Tolessa",
 	"license": "GPL-2.0-or-later",
