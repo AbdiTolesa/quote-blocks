@@ -9,7 +9,7 @@
  * Plugin URI:        https://github.com/AbdiTolesa/quote-blocks
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       wp-quote-blocks
+ * Text Domain:       quote-blocks
  *
  * @package           quote-blocks
  */

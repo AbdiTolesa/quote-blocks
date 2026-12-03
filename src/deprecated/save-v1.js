@@ -143,9 +143,9 @@ export default function save( props ) {
 	// Interactivity API wiring (see view.js). Only emitted when the copy button
 	// is enabled, so markup of existing blocks stays valid without a deprecation.
 	const copyLabels = {
-		idle: __( 'Copy quote', 'wp-quote-blocks' ),
-		copied: __( 'Copied!', 'wp-quote-blocks' ),
-		failed: __( 'Copy failed', 'wp-quote-blocks' ),
+		idle: __( 'Copy quote', 'quote-blocks' ),
+		copied: __( 'Copied!', 'quote-blocks' ),
+		failed: __( 'Copy failed', 'quote-blocks' ),
 	};
 	const interactiveProps = attributes.showCopyButton
 		? {

@@ -177,23 +177,23 @@ function EditContainer( props ) {
 	const colorSettings = [
 		{
 			name: 'backgroundColor',
-			label: __( 'Background', 'wp-quote-blocks' ),
+			label: __( 'Background', 'quote-blocks' ),
 		},
 		{
 			name: 'quoteFontColor',
-			label: __( 'Quote text', 'wp-quote-blocks' ),
+			label: __( 'Quote text', 'quote-blocks' ),
 		},
 		{
 			name: 'citationFontColor',
-			label: __( 'Citation text', 'wp-quote-blocks' ),
+			label: __( 'Citation text', 'quote-blocks' ),
 		},
 		attributes.showIcon && {
 			name: 'iconColor',
-			label: __( 'Icon', 'wp-quote-blocks' ),
+			label: __( 'Icon', 'quote-blocks' ),
 		},
 		attributes.showLines && {
 			name: 'linesColor',
-			label: __( 'Lines', 'wp-quote-blocks' ),
+			label: __( 'Lines', 'quote-blocks' ),
 		},
 	].filter( Boolean );
 
@@ -349,22 +349,22 @@ function EditContainer( props ) {
 
 	const fontSizes = [
 		{
-			name: __( 'Small', 'wp-quote-blocks' ),
+			name: __( 'Small', 'quote-blocks' ),
 			slug: 'small',
 			size: 12,
 		},
 		{
-			name: __( 'Medium', 'wp-quote-blocks' ),
+			name: __( 'Medium', 'quote-blocks' ),
 			slug: 'medium',
 			size: 14,
 		},
 		{
-			name: __( 'Large', 'wp-quote-blocks' ),
+			name: __( 'Large', 'quote-blocks' ),
 			slug: 'large',
 			size: 20,
 		},
 		{
-			name: __( 'Extra large', 'wp-quote-blocks' ),
+			name: __( 'Extra large', 'quote-blocks' ),
 			slug: 'extra-large',
 			size: 28,
 		},
@@ -379,16 +379,16 @@ function EditContainer( props ) {
 							/* translators: %s: Font family name. */
 							__(
 								'This quote uses "%s" from the old font picker. Install it from Appearance → Fonts (or Styles → Typography in the Site Editor), then pick it in this block\'s Styles tab under Typography → Font so it is served from your site.',
-								'wp-quote-blocks'
+								'quote-blocks'
 							),
 							legacyFont
 						) }
 					</Notice>
 				) }
-				<PanelBody title={ __( 'Display', 'wp-quote-blocks' ) }>
+				<PanelBody title={ __( 'Display', 'quote-blocks' ) }>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Show icon', 'wp-quote-blocks' ) }
+						label={ __( 'Show icon', 'quote-blocks' ) }
 						checked={ attributes.showIcon }
 						onChange={ ( showIcon ) =>
 							setAttributes( { showIcon } )
@@ -398,7 +398,7 @@ function EditContainer( props ) {
 						__nextHasNoMarginBottom
 						label={ __(
 							'Show top and bottom bars',
-							'wp-quote-blocks'
+							'quote-blocks'
 						) }
 						checked={ attributes.showLines }
 						onChange={ ( showLines ) =>
@@ -407,10 +407,10 @@ function EditContainer( props ) {
 					/>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Show copy button', 'wp-quote-blocks' ) }
+						label={ __( 'Show copy button', 'quote-blocks' ) }
 						help={ __(
 							'Lets visitors copy the quote and citation to their clipboard.',
-							'wp-quote-blocks'
+							'quote-blocks'
 						) }
 						checked={ attributes.showCopyButton }
 						onChange={ ( showCopyButton ) =>
@@ -419,7 +419,7 @@ function EditContainer( props ) {
 					/>
 				</PanelBody>
 				{ attributes.showIcon && (
-					<PanelBody title={ __( 'Icon', 'wp-quote-blocks' ) }>
+					<PanelBody title={ __( 'Icon', 'quote-blocks' ) }>
 						{ iconSetting }
 					</PanelBody>
 				) }
@@ -428,7 +428,7 @@ function EditContainer( props ) {
 			<InspectorControls group="typography">
 				<ToolsPanelItem
 					panelId={ clientId }
-					label={ __( 'Quote size', 'wp-quote-blocks' ) }
+					label={ __( 'Quote size', 'quote-blocks' ) }
 					hasValue={ () => isChanged( attributes, 'quoteFontSize' ) }
 					onDeselect={ () =>
 						setAttributes( resetTo( 'quoteFontSize' )() )
@@ -447,7 +447,7 @@ function EditContainer( props ) {
 				</ToolsPanelItem>
 				<ToolsPanelItem
 					panelId={ clientId }
-					label={ __( 'Citation size', 'wp-quote-blocks' ) }
+					label={ __( 'Citation size', 'quote-blocks' ) }
 					hasValue={ () =>
 						isChanged( attributes, 'citationFontSize' )
 					}
@@ -468,7 +468,7 @@ function EditContainer( props ) {
 				</ToolsPanelItem>
 				<ToolsPanelItem
 					panelId={ clientId }
-					label={ __( 'Quote letter spacing', 'wp-quote-blocks' ) }
+					label={ __( 'Quote letter spacing', 'quote-blocks' ) }
 					hasValue={ () =>
 						isChanged( attributes, 'quoteLetterSpacing' )
 					}
@@ -482,7 +482,7 @@ function EditContainer( props ) {
 						__next40pxDefaultSize
 						label={ __(
 							'Quote letter spacing',
-							'wp-quote-blocks'
+							'quote-blocks'
 						) }
 						value={ parseInt( attributes.quoteLetterSpacing ) }
 						onChange={ ( quoteLetterSpacing ) =>
@@ -521,7 +521,7 @@ function EditContainer( props ) {
 			<InspectorControls group="dimensions">
 				<ToolsPanelItem
 					panelId={ clientId }
-					label={ __( 'Quote margin', 'wp-quote-blocks' ) }
+					label={ __( 'Quote margin', 'quote-blocks' ) }
 					hasValue={ () => isChanged( attributes, 'margin' ) }
 					onDeselect={ () => setAttributes( resetTo( 'margin' )() ) }
 					resetAllFilter={ resetTo( 'margin' ) }
@@ -529,7 +529,7 @@ function EditContainer( props ) {
 				>
 					<BoxControl
 						__next40pxDefaultSize
-						label={ __( 'Quote margin', 'wp-quote-blocks' ) }
+						label={ __( 'Quote margin', 'quote-blocks' ) }
 						values={ attributes.margin }
 						onChange={ ( margin ) => setAttributes( { margin } ) }
 						inputProps={ { min: -300 } }
@@ -537,7 +537,7 @@ function EditContainer( props ) {
 				</ToolsPanelItem>
 				<ToolsPanelItem
 					panelId={ clientId }
-					label={ __( 'Quote padding', 'wp-quote-blocks' ) }
+					label={ __( 'Quote padding', 'quote-blocks' ) }
 					hasValue={ () => isChanged( attributes, 'padding' ) }
 					onDeselect={ () => setAttributes( resetTo( 'padding' )() ) }
 					resetAllFilter={ resetTo( 'padding' ) }
@@ -545,7 +545,7 @@ function EditContainer( props ) {
 				>
 					<BoxControl
 						__next40pxDefaultSize
-						label={ __( 'Quote padding', 'wp-quote-blocks' ) }
+						label={ __( 'Quote padding', 'quote-blocks' ) }
 						values={ attributes.padding }
 						onChange={ ( padding ) => setAttributes( { padding } ) }
 					/>
@@ -555,7 +555,7 @@ function EditContainer( props ) {
 			<InspectorControls group="border">
 				<ToolsPanelItem
 					panelId={ clientId }
-					label={ __( 'Radius', 'wp-quote-blocks' ) }
+					label={ __( 'Radius', 'quote-blocks' ) }
 					hasValue={ () => isChanged( attributes, 'borderRadius' ) }
 					onDeselect={ () =>
 						setAttributes( resetTo( 'borderRadius' )() )
@@ -566,7 +566,7 @@ function EditContainer( props ) {
 					<RangeControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Radius (%)', 'wp-quote-blocks' ) }
+						label={ __( 'Radius (%)', 'quote-blocks' ) }
 						value={ parseInt( attributes.borderRadius ) }
 						onChange={ ( borderRadius ) =>
 							setAttributes( { borderRadius } )
@@ -578,7 +578,7 @@ function EditContainer( props ) {
 				</ToolsPanelItem>
 				<ToolsPanelItem
 					panelId={ clientId }
-					label={ __( 'Shadow', 'wp-quote-blocks' ) }
+					label={ __( 'Shadow', 'quote-blocks' ) }
 					hasValue={ () => isChanged( attributes, 'boxShadow' ) }
 					onDeselect={ () =>
 						setAttributes( resetTo( 'boxShadow' )() )
@@ -589,7 +589,7 @@ function EditContainer( props ) {
 					<RangeControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Shadow', 'wp-quote-blocks' ) }
+						label={ __( 'Shadow', 'quote-blocks' ) }
 						value={ parseInt( attributes.boxShadow ) }
 						onChange={ onChangeBoxShadow }
 						step={ 1 }
@@ -602,7 +602,7 @@ function EditContainer( props ) {
 			{ attributes.showIcon && (
 				<InspectorControls group="styles">
 					<ToolsPanel
-						label={ __( 'Icon', 'wp-quote-blocks' ) }
+						label={ __( 'Icon', 'quote-blocks' ) }
 						resetAll={ () =>
 							setAttributes(
 								resetTo(
@@ -615,7 +615,7 @@ function EditContainer( props ) {
 						}
 					>
 						<ToolsPanelItem
-							label={ __( 'Size', 'wp-quote-blocks' ) }
+							label={ __( 'Size', 'quote-blocks' ) }
 							hasValue={ () =>
 								isChanged( attributes, 'iconSize' )
 							}
@@ -627,7 +627,7 @@ function EditContainer( props ) {
 							<RangeControl
 								__nextHasNoMarginBottom
 								__next40pxDefaultSize
-								label={ __( 'Size', 'wp-quote-blocks' ) }
+								label={ __( 'Size', 'quote-blocks' ) }
 								value={ parseInt( attributes.iconSize ) }
 								onChange={ onChangeIconSize }
 								min={ 1 }
@@ -635,7 +635,7 @@ function EditContainer( props ) {
 							/>
 						</ToolsPanelItem>
 						<ToolsPanelItem
-							label={ __( 'Shadow', 'wp-quote-blocks' ) }
+							label={ __( 'Shadow', 'quote-blocks' ) }
 							hasValue={ () =>
 								isChanged( attributes, 'iconShadow' )
 							}
@@ -646,7 +646,7 @@ function EditContainer( props ) {
 							<RangeControl
 								__nextHasNoMarginBottom
 								__next40pxDefaultSize
-								label={ __( 'Shadow', 'wp-quote-blocks' ) }
+								label={ __( 'Shadow', 'quote-blocks' ) }
 								value={ parseInt( attributes.iconShadow ) }
 								onChange={ ( iconShadow ) =>
 									setAttributes( {
@@ -659,7 +659,7 @@ function EditContainer( props ) {
 							/>
 						</ToolsPanelItem>
 						<ToolsPanelItem
-							label={ __( 'Margin', 'wp-quote-blocks' ) }
+							label={ __( 'Margin', 'quote-blocks' ) }
 							hasValue={ () =>
 								isChanged( attributes, 'iconMargin' )
 							}
@@ -669,7 +669,7 @@ function EditContainer( props ) {
 						>
 							<BoxControl
 								__next40pxDefaultSize
-								label={ __( 'Margin', 'wp-quote-blocks' ) }
+								label={ __( 'Margin', 'quote-blocks' ) }
 								values={ attributes.iconMargin }
 								onChange={ ( iconMargin ) =>
 									setAttributes( { iconMargin } )
@@ -678,7 +678,7 @@ function EditContainer( props ) {
 							/>
 						</ToolsPanelItem>
 						<ToolsPanelItem
-							label={ __( 'Padding', 'wp-quote-blocks' ) }
+							label={ __( 'Padding', 'quote-blocks' ) }
 							hasValue={ () =>
 								isChanged( attributes, 'iconPadding' )
 							}
@@ -688,7 +688,7 @@ function EditContainer( props ) {
 						>
 							<BoxControl
 								__next40pxDefaultSize
-								label={ __( 'Padding', 'wp-quote-blocks' ) }
+								label={ __( 'Padding', 'quote-blocks' ) }
 								values={ attributes.iconPadding }
 								onChange={ ( iconPadding ) =>
 									setAttributes( { iconPadding } )
@@ -757,7 +757,7 @@ function EditContainer( props ) {
 						} }
 						value={ attributes.quote }
 						onChange={ ( quote ) => setAttributes( { quote } ) }
-						placeholder={ __( 'Add quote…', 'wp-quote-blocks' ) }
+						placeholder={ __( 'Add quote…', 'quote-blocks' ) }
 					/>
 					<RichText
 						tagName="p"
@@ -771,7 +771,7 @@ function EditContainer( props ) {
 						onChange={ ( citation ) =>
 							setAttributes( { citation } )
 						}
-						placeholder={ __( 'Add citation…', 'wp-quote-blocks' ) }
+						placeholder={ __( 'Add citation…', 'quote-blocks' ) }
 						textAlign="center"
 					/>
 					{ attributes.showCopyButton && (
@@ -782,7 +782,7 @@ function EditContainer( props ) {
 							tabIndex={ -1 }
 							aria-hidden="true"
 						>
-							{ __( 'Copy quote', 'wp-quote-blocks' ) }
+							{ __( 'Copy quote', 'quote-blocks' ) }
 						</button>
 					) }
 				</div>
