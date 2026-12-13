@@ -2,8 +2,8 @@
 Contributors:      abditsori
 Tags:              quote, quote block, quotation, verse, highlight
 Requires at least: 6.5
-Tested up to:      6.9
-Stable tag:        1.2
+Tested up to:      7.2
+Stable tag:        1.2.1
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,9 @@ Terms of Service: https://developers.google.com/fonts/terms
 10. Different styles in one page
 
 == Changelog ==
+
+= 1.2.1 =
+* Compatibility: Tested with WordPress 7.2.
 
 = 1.2 =
 * Improvement: The plugin now appears as "Quote Blocks" in the plugin directory and admin screens.
